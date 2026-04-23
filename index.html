@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortune Sacco – CIC Health Insurance Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #0A3D62;
+  --primary-light: #1a5276;
+  --accent: #F39C12;
+  --accent-light: #f8c547;
+  --success: #27ae60;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --info: #2980b9;
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --text: #1a202c;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --sidebar-w: 260px;
+  --header-h: 65px;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(10,61,98,0.10);
+  --shadow-lg: 0 8px 40px rgba(10,61,98,0.16);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ========== LOGIN PAGE ========== */
+#loginPage{
+  display:flex;min-height:100vh;
+  background:linear-gradient(135deg,#0A3D62 0%,#154360 40%,#1a5276 70%,#0d2d44 100%);
+  position:relative;overflow:hidden;
+}
+#loginPage::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+#loginPage .login-left{
+  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:60px;position:relative;z-index:2;
+}
+#loginPage .login-left .brand-badge{
+  background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.15);border-radius:20px;
+  padding:40px 50px;text-align:center;max-width:420px;
+}
+.login-logo-wrapper{
+  width:110px;height:110px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#e67e22);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+  box-shadow:0 8px 32px rgba(243,156,18,0.4);
+  font-size:48px;color:#fff;font-weight:800;font-family:'Sora',sans-serif;
+  position:relative;
+}
+.login-logo-wrapper::after{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid rgba(243,156,18,0.3);
+}
+.brand-name{font-family:'Sora',sans-serif;font-size:32px;font-weight:700;color:#fff;letter-spacing:-0.5px;}
+.brand-tagline{color:rgba(255,255,255,0.6);font-size:14px;margin-top:6px;letter-spacing:0.5px;}
+.brand-divider{width:60px;height:3px;background:linear-gradient(90deg,var(--accent),transparent);margin:20px auto;border-radius:2px;}
+.login-stats{display:flex;gap:30px;margin-top:24px;}
+.login-stat{text-align:center;}
+.login-stat .val{font-size:22px;font-weight:700;color:var(--accent-light);}
+.login-stat .lbl{font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;}
+
+#loginPage .login-right{
+  width:480px;display:flex;align-items:center;justify-content:center;
+  padding:40px;position:relative;z-index:2;
+}
+.login-card{
+  background:#fff;border-radius:24px;padding:48px 44px;
+  box-shadow:0 20px 80px rgba(0,0,0,0.3);width:100%;
+}
+.login-card h2{font-family:'Sora',sans-serif;font-size:26px;font-weight:700;color:var(--primary);margin-bottom:4px;}
+.login-card p{color:var(--muted);font-size:14px;margin-bottom:32px;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.input-wrap{position:relative;}
+.input-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;}
+.input-wrap input,.input-wrap select{
+  width:100%;padding:13px 14px 13px 42px;
+  border:1.5px solid var(--border);border-radius:10px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;
+  background:#f8fafc;transition:.2s;outline:none;
+}
+.input-wrap input:focus,.input-wrap select:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(10,61,98,0.08);}
+.role-select-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.role-btn{
+  padding:12px;border:2px solid var(--border);border-radius:10px;
+  background:#f8fafc;cursor:pointer;text-align:center;transition:.2s;
+}
+.role-btn.active{border-color:var(--primary);background:rgba(10,61,98,0.06);}
+.role-btn i{display:block;font-size:20px;color:var(--primary);margin-bottom:4px;}
+.role-btn span{font-size:12px;font-weight:600;color:var(--text);}
+.btn-login{
+  width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary-light));
+  color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;
+  cursor:pointer;transition:.2s;font-family:'Plus Jakarta Sans',sans-serif;
+  letter-spacing:0.3px;
+}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,61,98,0.3);}
+.login-footer{text-align:center;margin-top:20px;font-size:12px;color:var(--muted);}
+
+/* ========== MAIN APP ========== */
+#app{display:none;min-height:100vh;}
+.layout{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar-w);background:linear-gradient(180deg,var(--primary) 0%,#0d2d44 100%);
+  color:#fff;display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;
+  z-index:100;transition:.3s;
+}
+.sidebar-header{
+  padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;gap:12px;
+}
+.sidebar-logo{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),#e67e22);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:#fff;font-family:'Sora',sans-serif;
+  box-shadow:0 4px 12px rgba(243,156,18,0.3);flex-shrink:0;
+}
+.sidebar-brand{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;line-height:1.2;}
+.sidebar-brand small{font-size:10px;color:rgba(255,255,255,0.5);font-weight:400;font-family:'Plus Jakarta Sans',sans-serif;}
+
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 0;}
+.nav-section{padding:10px 20px 6px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1.5px;}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:11px 20px;
+  cursor:pointer;transition:.2s;border-left:3px solid transparent;
+  font-size:13.5px;font-weight:500;color:rgba(255,255,255,0.7);position:relative;
+}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:#fff;border-left-color:rgba(243,156,18,0.5);}
+.nav-item.active{background:rgba(255,255,255,0.12);color:#fff;border-left-color:var(--accent);}
+.nav-item i{width:20px;text-align:center;font-size:15px;}
+.nav-badge{
+  margin-left:auto;background:var(--accent);color:#fff;
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;min-width:20px;text-align:center;
+}
+
+.sidebar-footer{
+  padding:16px 20px;border-top:1px solid rgba(255,255,255,0.08);
+}
+.user-card{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.07);border-radius:10px;padding:10px 12px;
+}
+.user-avatar{
+  width:36px;height:36px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),#e67e22);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.user-info{flex:1;min-width:0;}
+.user-info .name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-info .role{font-size:11px;color:rgba(255,255,255,0.5);}
+.logout-btn{color:rgba(255,255,255,0.4);cursor:pointer;font-size:14px;}
+.logout-btn:hover{color:var(--accent);}
+
+/* MAIN CONTENT */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{
+  height:var(--header-h);background:#fff;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 30px;gap:16px;
+  position:sticky;top:0;z-index:50;
+}
+.topbar-title{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--primary);flex:1;}
+.branch-badge{
+  background:linear-gradient(135deg,var(--accent),#e67e22);color:#fff;
+  padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;
+}
+.topbar-actions{display:flex;align-items:center;gap:10px;}
+.topbar-btn{
+  width:38px;height:38px;border-radius:9px;border:1.5px solid var(--border);
+  background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);transition:.2s;position:relative;
+}
+.topbar-btn:hover{background:var(--bg);color:var(--primary);}
+.notif-dot{
+  position:absolute;top:6px;right:6px;width:8px;height:8px;
+  background:var(--danger);border-radius:50%;border:2px solid #fff;
+}
+
+.content{padding:28px 30px;flex:1;}
+
+/* PAGE SECTIONS */
+.page-section{display:none;}
+.page-section.active{display:block;}
+
+/* CARDS & GRIDS */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:28px;}
+.stat-card{
+  background:var(--card);border-radius:var(--radius);padding:22px 24px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.2s;
+}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.blue::before{background:linear-gradient(90deg,var(--primary),var(--info));}
+.stat-card.green::before{background:linear-gradient(90deg,var(--success),#2ecc71);}
+.stat-card.orange::before{background:linear-gradient(90deg,var(--accent),#e67e22);}
+.stat-card.red::before{background:linear-gradient(90deg,var(--danger),#c0392b);}
+.stat-card.purple::before{background:linear-gradient(90deg,#8e44ad,#9b59b6);}
+.stat-card .icon{
+  width:46px;height:46px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:14px;
+}
+.stat-card.blue .icon{background:rgba(10,61,98,0.1);color:var(--primary);}
+.stat-card.green .icon{background:rgba(39,174,96,0.1);color:var(--success);}
+.stat-card.orange .icon{background:rgba(243,156,18,0.1);color:var(--accent);}
+.stat-card.red .icon{background:rgba(231,76,60,0.1);color:var(--danger);}
+.stat-card.purple .icon{background:rgba(142,68,173,0.1);color:#8e44ad;}
+.stat-card .val{font-size:28px;font-weight:800;font-family:'Sora',sans-serif;line-height:1;}
+.stat-card .lbl{font-size:13px;color:var(--muted);margin-top:4px;}
+.stat-card .trend{
+  position:absolute;top:22px;right:22px;font-size:12px;font-weight:700;
+  padding:3px 9px;border-radius:20px;
+}
+.stat-card .trend.up{background:rgba(39,174,96,0.1);color:var(--success);}
+.stat-card .trend.dn{background:rgba(231,76,60,0.1);color:var(--danger);}
+
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.section-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--text);}
+.section-subtitle{font-size:13px;color:var(--muted);margin-top:2px;}
+
+/* BUTTONS */
+.btn{
+  padding:9px 20px;border-radius:9px;border:none;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;transition:.2s;
+}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-light);box-shadow:0 4px 12px rgba(10,61,98,0.25);}
+.btn-accent{background:var(--accent);color:#fff;}
+.btn-accent:hover{background:#e08e0b;box-shadow:0 4px 12px rgba(243,156,18,0.3);}
+.btn-success{background:var(--success);color:#fff;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}
+.btn-outline:hover{background:var(--primary);color:#fff;}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.btn-xs{padding:4px 10px;font-size:11px;border-radius:6px;}
+
+/* TABLES */
+.table-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+.table-toolbar{
+  display:flex;align-items:center;gap:12px;padding:18px 22px;
+  border-bottom:1px solid var(--border);
+}
+.search-box{
+  flex:1;max-width:300px;position:relative;
+}
+.search-box i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;}
+.search-box input{
+  width:100%;padding:8px 12px 8px 34px;border:1.5px solid var(--border);
+  border-radius:8px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;
+  background:#f8fafc;outline:none;transition:.2s;
+}
+.search-box input:focus{border-color:var(--primary);background:#fff;}
+.filter-select{
+  padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;
+  font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;
+  cursor:pointer;outline:none;
+}
+table{width:100%;border-collapse:collapse;}
+thead th{
+  padding:12px 18px;font-size:12px;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;
+  background:#f8fafc;text-align:left;border-bottom:1px solid var(--border);
+}
+tbody td{padding:14px 18px;font-size:13.5px;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:#fafbfc;}
+
+/* BADGES */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;
+}
+.badge-active,.badge-approved{background:rgba(39,174,96,0.12);color:var(--success);}
+.badge-pending{background:rgba(243,156,18,0.12);color:var(--warning);}
+.badge-inactive,.badge-rejected{background:rgba(231,76,60,0.12);color:var(--danger);}
+.badge-review{background:rgba(41,128,185,0.12);color:var(--info);}
+.badge-family{background:rgba(142,68,173,0.12);color:#8e44ad;}
+.badge-corporate{background:rgba(10,61,98,0.1);color:var(--primary);}
+.badge-individual{background:rgba(39,174,96,0.1);color:var(--success);}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;}
+
+/* FORMS */
+.form-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;}
+.form-title{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;margin-bottom:22px;
+  padding-bottom:14px;border-bottom:1px solid var(--border);color:var(--primary);}
+.form-row{display:grid;gap:18px;margin-bottom:18px;}
+.form-row.col2{grid-template-columns:1fr 1fr;}
+.form-row.col3{grid-template-columns:1fr 1fr 1fr;}
+.form-row.col4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.form-field label{display:block;font-size:12px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;
+  font-size:13.5px;font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;
+  outline:none;transition:.2s;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(10,61,98,0.06);
+}
+.form-field textarea{resize:vertical;min-height:80px;}
+
+/* COVER TYPE SELECTOR */
+.cover-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.cover-type-card{
+  padding:18px;border:2px solid var(--border);border-radius:12px;
+  cursor:pointer;text-align:center;transition:.2s;background:#f8fafc;
+}
+.cover-type-card:hover{border-color:var(--primary);}
+.cover-type-card.selected{border-color:var(--primary);background:rgba(10,61,98,0.05);}
+.cover-type-card i{font-size:28px;color:var(--primary);margin-bottom:8px;display:block;}
+.cover-type-card .ct-name{font-size:13px;font-weight:700;}
+.cover-type-card .ct-desc{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* CHARTS */
+.chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:28px;}
+.chart-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;}
+.chart-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;margin-bottom:16px;}
+.bar-chart{display:flex;flex-direction:column;gap:10px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-label{font-size:12px;color:var(--muted);width:120px;flex-shrink:0;}
+.bar-track{flex:1;height:10px;background:#f0f4f8;border-radius:5px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:5px;transition:width .6s ease;}
+.bar-val{font-size:12px;font-weight:700;width:50px;text-align:right;}
+
+.donut-wrap{display:flex;flex-direction:column;gap:10px;}
+.donut-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;}
+.donut-row:hover{background:#f8fafc;}
+.donut-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.donut-name{font-size:13px;flex:1;}
+.donut-pct{font-size:13px;font-weight:700;}
+
+/* BRANCH SELECTOR */
+.branch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;}
+.branch-card{
+  background:var(--card);border-radius:12px;padding:14px;
+  border:2px solid transparent;cursor:pointer;text-align:center;
+  box-shadow:var(--shadow);transition:.2s;
+}
+.branch-card:hover,.branch-card.active{border-color:var(--primary);}
+.branch-card i{font-size:22px;color:var(--primary);margin-bottom:6px;display:block;}
+.branch-card .b-name{font-size:12px;font-weight:700;}
+.branch-card .b-members{font-size:11px;color:var(--muted);}
+
+/* ALERTS */
+.alert{
+  padding:14px 18px;border-radius:10px;display:flex;align-items:flex-start;
+  gap:12px;margin-bottom:12px;
+}
+.alert i{font-size:16px;flex-shrink:0;margin-top:1px;}
+.alert-warning{background:rgba(243,156,18,0.1);border-left:3px solid var(--warning);}
+.alert-warning i{color:var(--warning);}
+.alert-danger{background:rgba(231,76,60,0.1);border-left:3px solid var(--danger);}
+.alert-danger i{color:var(--danger);}
+.alert-info{background:rgba(41,128,185,0.1);border-left:3px solid var(--info);}
+.alert-info i{color:var(--info);}
+.alert-success{background:rgba(39,174,96,0.1);border-left:3px solid var(--success);}
+.alert-success i{color:var(--success);}
+.alert-content{flex:1;}
+.alert-title{font-size:13px;font-weight:700;margin-bottom:2px;}
+.alert-msg{font-size:12.5px;color:var(--muted);}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(4px);z-index:1000;display:none;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.show{display:flex;}
+.modal{
+  background:#fff;border-radius:18px;padding:32px;max-width:600px;width:100%;
+  box-shadow:0 20px 80px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;
+  animation:modalIn .25s ease;
+}
+@keyframes modalIn{from{transform:scale(.95);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.modal-title{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--primary);}
+.modal-close{
+  width:32px;height:32px;border-radius:8px;border:1.5px solid var(--border);
+  background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);transition:.2s;
+}
+.modal-close:hover{background:var(--danger);color:#fff;border-color:var(--danger);}
+
+/* PROGRESS */
+.progress-bar{height:8px;background:#f0f4f8;border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:4px;transition:width .4s;}
+
+/* TABS */
+.tab-bar{display:flex;gap:4px;background:#f0f4f8;border-radius:10px;padding:4px;margin-bottom:22px;}
+.tab{
+  flex:1;padding:9px;text-align:center;border-radius:8px;cursor:pointer;
+  font-size:13px;font-weight:600;color:var(--muted);transition:.2s;
+}
+.tab.active{background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+
+/* CLAIM STATUS STEPS */
+.claim-steps{display:flex;align-items:center;gap:0;margin:20px 0;}
+.claim-step{flex:1;text-align:center;position:relative;}
+.claim-step::after{
+  content:'';position:absolute;top:16px;left:50%;width:100%;height:2px;
+  background:var(--border);z-index:0;
+}
+.claim-step:last-child::after{display:none;}
+.step-circle{
+  width:32px;height:32px;border-radius:50%;border:2px solid var(--border);
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;margin:0 auto 6px;position:relative;z-index:1;
+}
+.claim-step.done .step-circle{background:var(--success);border-color:var(--success);color:#fff;}
+.claim-step.active .step-circle{background:var(--primary);border-color:var(--primary);color:#fff;}
+.step-label{font-size:11px;color:var(--muted);}
+.claim-step.done .step-label,.claim-step.active .step-label{color:var(--text);font-weight:600;}
+
+/* AUDIT LOG */
+.audit-item{
+  display:flex;align-items:flex-start;gap:14px;padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.audit-icon{
+  width:34px;height:34px;border-radius:8px;background:#f0f4f8;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  color:var(--muted);flex-shrink:0;
+}
+.audit-info{flex:1;}
+.audit-info .title{font-size:13px;font-weight:600;}
+.audit-info .meta{font-size:12px;color:var(--muted);}
+.audit-time{font-size:11px;color:var(--muted);}
+
+/* NOTIFICATION PANEL */
+.notif-panel{
+  position:fixed;top:70px;right:20px;width:340px;
+  background:#fff;border-radius:14px;box-shadow:var(--shadow-lg);
+  z-index:200;display:none;border:1px solid var(--border);
+}
+.notif-panel.show{display:block;}
+.notif-head{padding:16px 18px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;}
+.notif-head h4{font-size:14px;font-weight:700;}
+.notif-item{
+  display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:.15s;
+}
+.notif-item:hover{background:#f8fafc;}
+.notif-item:last-child{border-bottom:none;}
+.notif-dot2{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.notif-text{font-size:12.5px;font-weight:600;}
+.notif-sub{font-size:11.5px;color:var(--muted);}
+.notif-t{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* LOSS RATIO GAUGE */
+.gauge-wrap{text-align:center;padding:10px 0;}
+.gauge-val{font-size:42px;font-weight:800;font-family:'Sora',sans-serif;}
+.gauge-lbl{font-size:13px;color:var(--muted);margin-top:4px;}
+.gauge-bar{
+  height:16px;border-radius:8px;margin:14px 0 8px;
+  background:linear-gradient(90deg,var(--success),var(--warning),var(--danger));
+  position:relative;
+}
+.gauge-pointer{
+  position:absolute;top:-4px;width:8px;height:24px;background:#1a202c;
+  border-radius:4px;transform:translateX(-50%);
+}
+
+/* HOSPITAL MODULE */
+.hospital-card{
+  background:var(--card);border-radius:var(--radius);padding:20px;
+  box-shadow:var(--shadow);border-left:4px solid var(--primary);
+  display:flex;gap:16px;align-items:flex-start;
+}
+.hospital-icon{
+  width:46px;height:46px;border-radius:10px;background:rgba(10,61,98,0.1);
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--primary);
+}
+.hospital-info{flex:1;}
+.hospital-info h4{font-size:14px;font-weight:700;}
+.hospital-info p{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.hospital-stats{display:flex;gap:16px;margin-top:8px;}
+.h-stat{font-size:12px;}
+.h-stat span{font-weight:700;color:var(--primary);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#cbd5e0;border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:#a0aec0;}
+
+/* RESPONSIVE */
+@media(max-width:1200px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .main{margin-left:0;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+  .branch-grid{grid-template-columns:repeat(3,1fr);}
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.page-section.active{animation:fadeIn .3s ease;}
+.pulse{animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}
+
+/* TWO-TONE LOGO LETTER */
+.logo-letter-fs{color:#fff;font-size:22px;font-family:'Sora',sans-serif;font-weight:800;line-height:1;}
+</style>
+</head>
+<body>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div id="loginPage">
+  <div class="login-left">
+    <div class="brand-badge">
+      <div class="login-logo-wrapper">
+        <span class="logo-letter-fs">FS</span>
+      </div>
+      <div class="brand-name">Fortune Sacco</div>
+      <div class="brand-tagline">CIC HEALTH INSURANCE MANAGEMENT SYSTEM</div>
+      <div class="brand-divider"></div>
+      <p style="color:rgba(255,255,255,0.55);font-size:13px;line-height:1.6;">
+        A comprehensive, branch-wide platform for managing health insurance policies, claims, premiums, and member coverage across all Fortune Sacco branches nationwide.
+      </p>
+      <div class="login-stats">
+        <div class="login-stat"><div class="val">20</div><div class="lbl">Branches</div></div>
+        <div class="login-stat"><div class="val">12K+</div><div class="lbl">Members</div></div>
+        <div class="login-stat"><div class="val">CIC</div><div class="lbl">Insurer</div></div>
+      </div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:20px;">
+      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:12px 18px;text-align:center;backdrop-filter:blur(8px);">
+        <i class="fas fa-shield-halved" style="color:var(--accent-light);font-size:20px;"></i>
+        <div style="color:rgba(255,255,255,0.7);font-size:11px;margin-top:4px;">HIPAA Compliant</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:12px 18px;text-align:center;backdrop-filter:blur(8px);">
+        <i class="fas fa-lock" style="color:var(--accent-light);font-size:20px;"></i>
+        <div style="color:rgba(255,255,255,0.7);font-size:11px;margin-top:4px;">End-to-End Encrypted</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:12px 18px;text-align:center;backdrop-filter:blur(8px);">
+        <i class="fas fa-building" style="color:var(--accent-light);font-size:20px;"></i>
+        <div style="color:rgba(255,255,255,0.7);font-size:11px;margin-top:4px;">20 Branches</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+      <p>Sign in to your Fortune Sacco Health Insurance portal</p>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:13px;font-weight:700;color:var(--text);display:block;margin-bottom:8px;">Select Your Role</label>
+        <div class="role-select-grid">
+          <div class="role-btn active" onclick="selectRole(this,'branch')">
+            <i class="fas fa-code-branch"></i>
+            <span>Branch Committee</span>
+          </div>
+          <div class="role-btn" onclick="selectRole(this,'hr')">
+            <i class="fas fa-user-tie"></i>
+            <span>HR / CEO</span>
+          </div>
+          <div class="role-btn" onclick="selectRole(this,'admin')">
+            <i class="fas fa-shield-halved"></i>
+            <span>System Admin</span>
+          </div>
+          <div class="role-btn" onclick="selectRole(this,'claims')">
+            <i class="fas fa-file-medical"></i>
+            <span>Claims Officer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Branch</label>
+        <div class="input-wrap">
+          <i class="fas fa-building"></i>
+          <select id="branchSelect">
+            <option>Kerugoya HQ</option><option>Mombasa Branch</option>
+            <option>Kisumu Branch</option><option>Nakuru Branch</option>
+            <option>Eldoret Branch</option><option>Thika Branch</option>
+            <option>Nyeri Branch</option><option>Meru Branch</option>
+            <option>Kitale Branch</option><option>Kericho Branch</option>
+            <option>Embu Branch</option><option>Machakos Branch</option>
+            <option>Kakamega Branch</option><option>Garissa Branch</option>
+            <option>Malindi Branch</option><option>Nanyuki Branch</option>
+            <option>Bungoma Branch</option><option>Kisii Branch</option>
+            <option>Naivasha Branch</option><option>Muranga Branch</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Staff ID / Email</label>
+        <div class="input-wrap">
+          <i class="fas fa-user"></i>
+          <input type="text" placeholder="e.g. FS-2024-001 or hr@fortunesacco.co.ke" value="admin@fortunesacco.co.ke">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" placeholder="••••••••••" value="••••••••">
+        </div>
+      </div>
+      <button class="btn-login" onclick="doLogin()">
+        <i class="fas fa-sign-in-alt" style="margin-right:8px;"></i> Sign In to Dashboard
+      </button>
+      <div class="login-footer">
+        <i class="fas fa-shield-halved" style="color:var(--accent);"></i>
+        Secured by 256-bit SSL · CIC Insurance Partner · Fortune Sacco © 2025
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="app">
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo"><span class="logo-letter-fs" style="font-size:15px;">FS</span></div>
+        <div class="sidebar-brand">Fortune Sacco<br><small>CIC Health Insurance</small></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <div class="nav-item active" onclick="showPage('dashboard',this)"><i class="fas fa-chart-line"></i> Dashboard</div>
+        <div class="nav-item" onclick="showPage('branches',this)"><i class="fas fa-code-branch"></i> Branch Overview <span class="nav-badge">20</span></div>
+
+        <div class="nav-section">Policy Management</div>
+        <div class="nav-item" onclick="showPage('policies',this)"><i class="fas fa-file-shield"></i> Health Policies</div>
+        <div class="nav-item" onclick="showPage('newpolicy',this)"><i class="fas fa-plus-circle"></i> Create Policy</div>
+        <div class="nav-item" onclick="showPage('members',this)"><i class="fas fa-users"></i> Members</div>
+
+        <div class="nav-section">Finance</div>
+        <div class="nav-item" onclick="showPage('premiums',this)"><i class="fas fa-money-bill-wave"></i> Premium Management</div>
+        <div class="nav-item" onclick="showPage('alerts',this)"><i class="fas fa-bell"></i> Alerts & Renewals <span class="nav-badge" style="background:var(--danger);">7</span></div>
+
+        <div class="nav-section">Claims</div>
+        <div class="nav-item" onclick="showPage('claims',this)"><i class="fas fa-file-medical"></i> Claims Management <span class="nav-badge" style="background:var(--warning);">12</span></div>
+        <div class="nav-item" onclick="showPage('newclaim',this)"><i class="fas fa-plus-square"></i> Submit Claim</div>
+
+        <div class="nav-section">Providers</div>
+        <div class="nav-item" onclick="showPage('hospitals',this)"><i class="fas fa-hospital"></i> Hospital Network</div>
+
+        <div class="nav-section">Security</div>
+        <div class="nav-item" onclick="showPage('audit',this)"><i class="fas fa-clipboard-list"></i> Audit Logs</div>
+        <div class="nav-item" onclick="showPage('settings',this)"><i class="fas fa-cog"></i> Settings</div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="userAvatarSidebar">AD</div>
+          <div class="user-info">
+            <div class="name" id="userNameSidebar">System Admin</div>
+            <div class="role" id="userRoleSidebar">Nairobi HQ</div>
+          </div>
+          <div class="logout-btn" onclick="doLogout()" title="Logout"><i class="fas fa-sign-out-alt"></i></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title" id="pageTitle">Dashboard</div>
+        <div class="branch-badge" id="topBranch"><i class="fas fa-map-marker-alt"></i> Nairobi HQ</div>
+        <div class="topbar-actions">
+          <div class="topbar-btn" onclick="toggleNotif()"><i class="fas fa-bell"></i><div class="notif-dot"></div></div>
+          <div class="topbar-btn"><i class="fas fa-search"></i></div>
+          <div class="topbar-btn"><i class="fas fa-question-circle"></i></div>
+          <div style="width:36px;height:36px;border-radius:9px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;cursor:pointer;" id="topUserAvatar">AD</div>
+        </div>
+      </header>
+
+      <!-- NOTIFICATION PANEL -->
+      <div class="notif-panel" id="notifPanel">
+        <div class="notif-head">
+          <h4>Notifications</h4>
+          <span style="font-size:12px;color:var(--info);cursor:pointer;">Mark all read</span>
+        </div>
+        <div class="notif-item">
+          <div class="notif-dot2" style="background:var(--danger);"></div>
+          <div><div class="notif-text">Missed premium – John Kamau</div><div class="notif-sub">3 months overdue · Kerugoya HQ</div><div class="notif-t">2 min ago</div></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-dot2" style="background:var(--warning);"></div>
+          <div><div class="notif-text">Claim awaiting review</div><div class="notif-sub">Claim #CLM-2024-0891 · KES 45,000</div><div class="notif-t">15 min ago</div></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-dot2" style="background:var(--info);"></div>
+          <div><div class="notif-text">Policy expiring in 7 days</div><div class="notif-sub">Grace Wanjiru · POL-2024-0234</div><div class="notif-t">1 hr ago</div></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-dot2" style="background:var(--success);"></div>
+          <div><div class="notif-text">Claim approved – KES 28,500</div><div class="notif-sub">Mary Achieng · Mombasa Branch</div><div class="notif-t">3 hr ago</div></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-dot2" style="background:var(--danger);"></div>
+          <div><div class="notif-text">Policy renewal reminder</div><div class="notif-sub">12 policies expire this month</div><div class="notif-t">Yesterday</div></div>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <!-- DASHBOARD -->
+        <div id="page-dashboard" class="page-section active">
+          <div style="margin-bottom:24px;">
+            <h2 style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;color:var(--primary);">Good morning, <span id="dashboardGreetName">Admin</span> 👋</h2>
+            <p style="color:var(--muted);font-size:13.5px;margin-top:3px;">Here's what's happening across Fortune Sacco branches today.</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card blue">
+              <div class="icon"><i class="fas fa-users"></i></div>
+              <div class="val">12,847</div><div class="lbl">Total Enrolled Members</div>
+              <div class="trend up">+3.2%</div>
+            </div>
+            <div class="stat-card green">
+              <div class="icon"><i class="fas fa-file-shield"></i></div>
+              <div class="val">11,203</div><div class="lbl">Active Policies</div>
+              <div class="trend up">+1.8%</div>
+            </div>
+            <div class="stat-card orange">
+              <div class="icon"><i class="fas fa-coins"></i></div>
+              <div class="val">KES 18.4M</div><div class="lbl">Premiums This Month</div>
+              <div class="trend up">+6.1%</div>
+            </div>
+            <div class="stat-card red">
+              <div class="icon"><i class="fas fa-file-medical"></i></div>
+              <div class="val">342</div><div class="lbl">Claims This Month</div>
+              <div class="trend dn">-2.4%</div>
+            </div>
+          </div>
+
+          <div class="stat-grid" style="margin-bottom:28px;">
+            <div class="stat-card purple">
+              <div class="icon"><i class="fas fa-hospital"></i></div>
+              <div class="val">47</div><div class="lbl">Approved Hospitals</div>
+              <div class="trend up">+2</div>
+            </div>
+            <div class="stat-card blue">
+              <div class="icon"><i class="fas fa-bell"></i></div>
+              <div class="val">87</div><div class="lbl">Pending Renewals</div>
+              <div class="trend dn" style="background:rgba(243,156,18,0.1);color:var(--warning);">Urgent</div>
+            </div>
+            <div class="stat-card green">
+              <div class="icon"><i class="fas fa-check-circle"></i></div>
+              <div class="val">KES 14.2M</div><div class="lbl">Claims Paid YTD</div>
+              <div class="trend up">+8%</div>
+            </div>
+            <div class="stat-card orange">
+              <div class="icon"><i class="fas fa-percentage"></i></div>
+              <div class="val">77%</div><div class="lbl">Loss Ratio</div>
+              <div class="trend dn">Healthy</div>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="chart-card">
+              <div class="chart-title">Premium Collection by Branch (KES)</div>
+              <div class="bar-chart">
+                <div class="bar-item"><span class="bar-label">Kerugoya HQ</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--primary),var(--info));"></div></div><span class="bar-val">4.2M</span></div>
+                <div class="bar-item"><span class="bar-label">Mombasa</span><div class="bar-track"><div class="bar-fill" style="width:72%;background:linear-gradient(90deg,var(--accent),#e67e22);"></div></div><span class="bar-val">3.0M</span></div>
+                <div class="bar-item"><span class="bar-label">Kisumu</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:linear-gradient(90deg,var(--success),#2ecc71);"></div></div><span class="bar-val">2.4M</span></div>
+                <div class="bar-item"><span class="bar-label">Nakuru</span><div class="bar-track"><div class="bar-fill" style="width:47%;background:linear-gradient(90deg,#8e44ad,#9b59b6);"></div></div><span class="bar-val">2.0M</span></div>
+                <div class="bar-item"><span class="bar-label">Eldoret</span><div class="bar-track"><div class="bar-fill" style="width:39%;background:linear-gradient(90deg,var(--info),#3498db);"></div></div><span class="bar-val">1.6M</span></div>
+                <div class="bar-item"><span class="bar-label">Thika</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#e74c3c,#c0392b);"></div></div><span class="bar-val">1.2M</span></div>
+                <div class="bar-item"><span class="bar-label">Other Branches</span><div class="bar-track"><div class="bar-fill" style="width:84%;background:linear-gradient(90deg,#16a085,#1abc9c);"></div></div><span class="bar-val">3.8M</span></div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">Cover Type Distribution</div>
+              <div class="donut-wrap">
+                <div class="donut-row"><div class="donut-dot" style="background:var(--primary);"></div><span class="donut-name">Individual</span><span class="donut-pct">48%</span></div>
+                <div class="donut-row"><div class="donut-dot" style="background:var(--accent);"></div><span class="donut-name">Family</span><span class="donut-pct">35%</span></div>
+                <div class="donut-row"><div class="donut-dot" style="background:var(--success);"></div><span class="donut-name">Corporate Group</span><span class="donut-pct">17%</span></div>
+              </div>
+              <div style="margin-top:20px;">
+                <div class="chart-title" style="font-size:13px;">Loss Ratio Gauge</div>
+                <div class="gauge-wrap">
+                  <div class="gauge-val" style="color:var(--success);">77%</div>
+                  <div class="gauge-lbl">Claims vs Premiums</div>
+                  <div class="gauge-bar"><div class="gauge-pointer" style="left:77%;"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+                    <span>0%</span><span style="color:var(--success);">Healthy &lt;80%</span><span>100%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;">
+            <div class="chart-card">
+              <div class="chart-title">Recent Alerts</div>
+              <div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i><div class="alert-content"><div class="alert-title">Missed Payments – 34 Members</div><div class="alert-msg">Premium deductions failed this month. Auto-suspension in 14 days.</div></div></div>
+              <div class="alert alert-warning"><i class="fas fa-clock"></i><div class="alert-content"><div class="alert-title">87 Policies Expiring Soon</div><div class="alert-msg">Within the next 30 days across all branches.</div></div></div>
+              <div class="alert alert-info"><i class="fas fa-file-medical"></i><div class="alert-content"><div class="alert-title">12 Claims Pending Review</div><div class="alert-msg">Awaiting admin approval for over 48 hours.</div></div></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">Claims by Status</div>
+              <div class="bar-chart" style="margin-bottom:14px;">
+                <div class="bar-item"><span class="bar-label">Approved</span><div class="bar-track"><div class="bar-fill" style="width:68%;background:var(--success);"></div></div><span class="bar-val">232</span></div>
+                <div class="bar-item"><span class="bar-label">Pending</span><div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--warning);"></div></div><span class="bar-val">12</span></div>
+                <div class="bar-item"><span class="bar-label">Partial</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--info);"></div></div><span class="bar-val">68</span></div>
+                <div class="bar-item"><span class="bar-label">Rejected</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--danger);"></div></div><span class="bar-val">30</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BRANCHES -->
+        <div id="page-branches" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Branch Overview</div><div class="section-subtitle">View statistics for each of the 20 Fortune Sacco branches nationwide</div></div>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card active" onclick="selectBranch(this,'Nairobi HQ')"><i class="fas fa-city"></i><div class="b-name">Nairobi HQ</div><div class="b-members">2,340 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Mombasa')"><i class="fas fa-anchor"></i><div class="b-name">Mombasa</div><div class="b-members">1,820 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Kisumu')"><i class="fas fa-water"></i><div class="b-name">Kisumu</div><div class="b-members">1,540 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Nakuru')"><i class="fas fa-tree"></i><div class="b-name">Nakuru</div><div class="b-members">1,200 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Eldoret')"><i class="fas fa-mountain"></i><div class="b-name">Eldoret</div><div class="b-members">980 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Thika')"><i class="fas fa-industry"></i><div class="b-name">Thika</div><div class="b-members">760 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Nyeri')"><i class="fas fa-leaf"></i><div class="b-name">Nyeri</div><div class="b-members">640 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Meru')"><i class="fas fa-seedling"></i><div class="b-name">Meru</div><div class="b-members">580 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Kitale')"><i class="fas fa-wheat-awn"></i><div class="b-name">Kitale</div><div class="b-members">520 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Kericho')"><i class="fas fa-mug-hot"></i><div class="b-name">Kericho</div><div class="b-members">490 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Embu')"><i class="fas fa-map-pin"></i><div class="b-name">Embu</div><div class="b-members">420 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Machakos')"><i class="fas fa-map-location"></i><div class="b-name">Machakos</div><div class="b-members">410 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Kakamega')"><i class="fas fa-tree"></i><div class="b-name">Kakamega</div><div class="b-members">390 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Garissa')"><i class="fas fa-sun"></i><div class="b-name">Garissa</div><div class="b-members">310 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Malindi')"><i class="fas fa-umbrella-beach"></i><div class="b-name">Malindi</div><div class="b-members">290 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Nanyuki')"><i class="fas fa-snowflake"></i><div class="b-name">Nanyuki</div><div class="b-members">270 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Bungoma')"><i class="fas fa-flag"></i><div class="b-name">Bungoma</div><div class="b-members">260 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Kisii')"><i class="fas fa-gem"></i><div class="b-name">Kisii</div><div class="b-members">250 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Naivasha')"><i class="fas fa-flower-tulip"></i><div class="b-name">Naivasha</div><div class="b-members">230 members</div></div>
+            <div class="branch-card" onclick="selectBranch(this,'Muranga')"><i class="fas fa-map"></i><div class="b-name">Muranga</div><div class="b-members">210 members</div></div>
+          </div>
+          <div id="branchStats" class="chart-card">
+            <div class="chart-title" id="branchStatTitle">Kerugoya HQ – Branch Statistics</div>
+            <div class="stat-grid" style="margin-bottom:0;">
+              <div class="stat-card blue"><div class="icon"><i class="fas fa-users"></i></div><div class="val" id="bs1">2,340</div><div class="lbl">Members</div></div>
+              <div class="stat-card green"><div class="icon"><i class="fas fa-file-shield"></i></div><div class="val" id="bs2">2,105</div><div class="lbl">Active Policies</div></div>
+              <div class="stat-card orange"><div class="icon"><i class="fas fa-coins"></i></div><div class="val" id="bs3">KES 4.2M</div><div class="lbl">Monthly Premium</div></div>
+              <div class="stat-card red"><div class="icon"><i class="fas fa-file-medical"></i></div><div class="val" id="bs4">78</div><div class="lbl">Claims This Month</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POLICIES -->
+        <div id="page-policies" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Health Policies</div><div class="section-subtitle">All active, inactive and expired health policies</div></div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-outline btn-sm" onclick="showPage('newpolicy',null)"><i class="fas fa-plus"></i> New Policy</button>
+              <button class="btn btn-primary btn-sm"><i class="fas fa-download"></i> Export</button>
+            </div>
+          </div>
+          <div class="table-card">
+            <div class="table-toolbar">
+              <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search policies…"></div>
+              <select class="filter-select"><option>All Status</option><option>Active</option><option>Expired</option><option>Inactive</option></select>
+              <select class="filter-select"><option>All Cover Types</option><option>Individual</option><option>Family</option><option>Corporate</option></select>
+              <select class="filter-select"><option>All Branches</option><option>Nairobi HQ</option><option>Mombasa</option><option>Kisumu</option></select>
+            </div>
+            <table>
+              <thead><tr><th>Policy No.</th><th>Member Name</th><th>Cover Type</th><th>Annual Limit</th><th>Start Date</th><th>Expiry</th><th>Premium/Mo</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="policiesTable">
+                <tr><td><b>POL-2024-0001</b></td><td>John Kamau Mwangi</td><td><span class="badge badge-family">Family</span></td><td>KES 500,000</td><td>Jan 2024</td><td>Dec 2024</td><td>KES 4,200</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-primary btn-xs" onclick="openPolicyModal()">View</button></td></tr>
+                <tr><td><b>POL-2024-0002</b></td><td>Grace Wanjiru Njoroge</td><td><span class="badge badge-individual">Individual</span></td><td>KES 250,000</td><td>Mar 2024</td><td>Feb 2025</td><td>KES 2,100</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-primary btn-xs" onclick="openPolicyModal()">View</button></td></tr>
+                <tr><td><b>POL-2024-0003</b></td><td>ABC Enterprises Ltd</td><td><span class="badge badge-corporate">Corporate</span></td><td>KES 2,000,000</td><td>Apr 2024</td><td>Mar 2025</td><td>KES 18,500</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-primary btn-xs" onclick="openPolicyModal()">View</button></td></tr>
+                <tr><td><b>POL-2023-0891</b></td><td>Peter Otieno Odhiambo</td><td><span class="badge badge-individual">Individual</span></td><td>KES 250,000</td><td>Jun 2023</td><td>May 2024</td><td>KES 2,100</td><td><span class="badge badge-inactive">Expired</span></td><td><button class="btn btn-outline btn-xs">Renew</button></td></tr>
+                <tr><td><b>POL-2024-0004</b></td><td>Mary Achieng Ouko</td><td><span class="badge badge-family">Family</span></td><td>KES 500,000</td><td>Jul 2024</td><td>Jun 2025</td><td>KES 4,200</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-primary btn-xs" onclick="openPolicyModal()">View</button></td></tr>
+                <tr><td><b>POL-2024-0005</b></td><td>David Kipchoge Rotich</td><td><span class="badge badge-individual">Individual</span></td><td>KES 250,000</td><td>Aug 2024</td><td>Jul 2025</td><td>KES 2,100</td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn btn-primary btn-xs" onclick="openPolicyModal()">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NEW POLICY -->
+        <div id="page-newpolicy" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Create Health Policy</div><div class="section-subtitle">Enroll a member under a new CIC Health Insurance policy</div></div>
+          </div>
+          <div class="form-card">
+            <div class="form-title"><i class="fas fa-user-plus" style="color:var(--primary);margin-right:8px;"></i> Member Information</div>
+            <div class="form-row col3">
+              <div class="form-field"><label>Member ID</label><input type="text" placeholder="FS-2024-00001"></div>
+              <div class="form-field"><label>Full Name</label><input type="text" placeholder="John Kamau Mwangi"></div>
+              <div class="form-field"><label>ID / Passport No.</label><input type="text" placeholder="12345678"></div>
+            </div>
+            <div class="form-row col3">
+              <div class="form-field"><label>Phone Number</label><input type="text" placeholder="0712345678"></div>
+              <div class="form-field"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+              <div class="form-field"><label>Branch</label><select><option>Nairobi HQ</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Eldoret</option></select></div>
+            </div>
+          </div>
+          <div class="form-card" style="margin-top:20px;">
+            <div class="form-title"><i class="fas fa-shield-halved" style="color:var(--primary);margin-right:8px;"></i> Cover Type Selection</div>
+            <div class="cover-type-grid">
+              <div class="cover-type-card selected" onclick="selectCover(this)">
+                <i class="fas fa-user"></i>
+                <div class="ct-name">Individual</div>
+                <div class="ct-desc">Single member coverage</div>
+              </div>
+              <div class="cover-type-card" onclick="selectCover(this)">
+                <i class="fas fa-people-roof"></i>
+                <div class="ct-name">Family</div>
+                <div class="ct-desc">Member + spouse + children</div>
+              </div>
+              <div class="cover-type-card" onclick="selectCover(this)">
+                <i class="fas fa-building-user"></i>
+                <div class="ct-name">Corporate Group</div>
+                <div class="ct-desc">Business / employer group cover</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-card" style="margin-top:20px;">
+            <div class="form-title"><i class="fas fa-sliders" style="color:var(--primary);margin-right:8px;"></i> Coverage Limits (KES)</div>
+            <div class="form-row col4">
+              <div class="form-field"><label>Annual Limit</label><input type="number" placeholder="500,000"></div>
+              <div class="form-field"><label>Outpatient Limit</label><input type="number" placeholder="75,000"></div>
+              <div class="form-field"><label>Inpatient Limit</label><input type="number" placeholder="400,000"></div>
+              <div class="form-field"><label>Maternity Cover</label><input type="number" placeholder="80,000"></div>
+            </div>
+            <div class="form-row col4">
+              <div class="form-field"><label>Dental Limit</label><input type="number" placeholder="15,000"></div>
+              <div class="form-field"><label>Optical Limit</label><input type="number" placeholder="10,000"></div>
+              <div class="form-field"><label>Last Expense</label><input type="number" placeholder="50,000"></div>
+              <div class="form-field"><label>Evacuation</label><input type="number" placeholder="100,000"></div>
+            </div>
+          </div>
+          <div class="form-card" style="margin-top:20px;">
+            <div class="form-title"><i class="fas fa-calendar-alt" style="color:var(--primary);margin-right:8px;"></i> Policy Period & Premium</div>
+            <div class="form-row col3">
+              <div class="form-field"><label>Policy Start Date</label><input type="date"></div>
+              <div class="form-field"><label>Policy Expiry Date</label><input type="date"></div>
+              <div class="form-field"><label>Monthly Premium (KES)</label><input type="number" placeholder="Auto-calculated"></div>
+            </div>
+            <div class="form-row col2">
+              <div class="form-field"><label>Premium Deduction Account</label><input type="text" placeholder="SACCO Member Account No."></div>
+              <div class="form-field"><label>Deduction Date (Day of Month)</label><select><option>1st</option><option>5th</option><option>10th</option><option>15th</option><option>25th</option></select></div>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;justify-content:flex-end;">
+            <button class="btn btn-outline" onclick="showPage('policies',null)">Cancel</button>
+            <button class="btn btn-accent"><i class="fas fa-save"></i> Save Draft</button>
+            <button class="btn btn-primary" onclick="alert('Policy created successfully!\nPolicy No: POL-2024-' + Math.floor(Math.random()*9000+1000))"><i class="fas fa-check"></i> Create Policy</button>
+          </div>
+        </div>
+
+        <!-- MEMBERS -->
+        <div id="page-members" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Members</div><div class="section-subtitle">Enrolled members with active health insurance coverage</div></div>
+            <button class="btn btn-primary btn-sm" onclick="openAddMemberModal()"><i class="fas fa-user-plus"></i> Add Member</button>
+          </div>
+          <div class="table-card">
+            <div class="table-toolbar">
+              <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search members…"></div>
+              <select class="filter-select"><option>All Branches</option><option>Kerugoya HQ</option><option>Mombasa</option></select>
+              <select class="filter-select"><option>All Status</option><option>Active</option><option>Inactive</option></select>
+            </div>
+            <table>
+              <thead><tr><th>Member ID</th><th>Full Name</th><th>Branch</th><th>Policy No.</th><th>Cover Type</th><th>Premium/Mo</th><th>Last Payment</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><b>FS-001</b></td><td>John Kamau Mwangi</td><td>Nairobi HQ</td><td>POL-2024-0001</td><td><span class="badge badge-family">Family</span></td><td>KES 4,200</td><td>Nov 2024</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-primary btn-xs">Details</button></td></tr>
+                <tr><td><b>FS-002</b></td><td>Grace Wanjiru Njoroge</td><td>Mombasa</td><td>POL-2024-0002</td><td><span class="badge badge-individual">Individual</span></td><td>KES 2,100</td><td>Nov 2024</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-primary btn-xs">Details</button></td></tr>
+                <tr><td><b>FS-003</b></td><td>Peter Otieno Odhiambo</td><td>Kisumu</td><td>POL-2023-0891</td><td><span class="badge badge-individual">Individual</span></td><td>KES 2,100</td><td>Apr 2024</td><td><span class="badge badge-inactive">Expired</span></td><td><button class="btn btn-outline btn-xs">Renew</button></td></tr>
+                <tr><td><b>FS-004</b></td><td>Mary Achieng Ouko</td><td>Mombasa</td><td>POL-2024-0004</td><td><span class="badge badge-family">Family</span></td><td>KES 4,200</td><td>Nov 2024</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-primary btn-xs">Details</button></td></tr>
+                <tr><td><b>FS-005</b></td><td>David Kipchoge Rotich</td><td>Eldoret</td><td>POL-2024-0005</td><td><span class="badge badge-individual">Individual</span></td><td>KES 2,100</td><td>Aug 2024</td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn btn-primary btn-xs">Details</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PREMIUMS -->
+        <div id="page-premiums" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Premium Management</div><div class="section-subtitle">Monthly auto-deductions, payment tracking and reconciliation</div></div>
+            <button class="btn btn-primary btn-sm"><i class="fas fa-sync"></i> Run Auto-Deductions</button>
+          </div>
+          <div class="stat-grid" style="grid-template-columns:repeat(4,1fr);">
+            <div class="stat-card green"><div class="icon"><i class="fas fa-check-circle"></i></div><div class="val">KES 16.8M</div><div class="lbl">Collected This Month</div><div class="trend up">91.3%</div></div>
+            <div class="stat-card red"><div class="icon"><i class="fas fa-times-circle"></i></div><div class="val">KES 1.6M</div><div class="lbl">Missed Payments</div><div class="trend dn">34 Members</div></div>
+            <div class="stat-card orange"><div class="icon"><i class="fas fa-clock"></i></div><div class="val">KES 0.8M</div><div class="lbl">Pending Deductions</div><div class="trend dn">18 Members</div></div>
+            <div class="stat-card blue"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="val">11,203</div><div class="lbl">Policies Covered</div></div>
+          </div>
+          <div class="table-card" style="margin-top:20px;">
+            <div class="table-toolbar">
+              <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search member…"></div>
+              <select class="filter-select"><option>Dec 2024</option><option>Nov 2024</option><option>Oct 2024</option></select>
+              <select class="filter-select"><option>All Branches</option><option>Nairobi HQ</option><option>Mombasa</option></select>
+              <select class="filter-select"><option>All Status</option><option>Paid</option><option>Missed</option><option>Pending</option></select>
+            </div>
+            <table>
+              <thead><tr><th>Member</th><th>Policy No.</th><th>Branch</th><th>Amount Due</th><th>Amount Paid</th><th>Due Date</th><th>Payment Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>John Kamau</td><td>POL-2024-0001</td><td>Kerugoya HQ</td><td>KES 4,200</td><td>KES 4,200</td><td>5 Dec 2024</td><td>5 Dec 2024</td><td><span class="badge badge-approved">Paid</span></td><td><button class="btn btn-primary btn-xs">Receipt</button></td></tr>
+                <tr><td>Grace Wanjiru</td><td>POL-2024-0002</td><td>Mombasa</td><td>KES 2,100</td><td>KES 2,100</td><td>5 Dec 2024</td><td>5 Dec 2024</td><td><span class="badge badge-approved">Paid</span></td><td><button class="btn btn-primary btn-xs">Receipt</button></td></tr>
+                <tr><td>Peter Otieno</td><td>POL-2024-0003</td><td>Kisumu</td><td>KES 2,100</td><td>—</td><td>5 Dec 2024</td><td>—</td><td><span class="badge badge-inactive">Missed</span></td><td><button class="btn btn-danger btn-xs">Send Alert</button></td></tr>
+                <tr><td>David Rotich</td><td>POL-2024-0005</td><td>Eldoret</td><td>KES 2,100</td><td>—</td><td>5 Dec 2024</td><td>—</td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn btn-accent btn-xs">Retry</button></td></tr>
+                <tr><td>ABC Enterprises</td><td>POL-2024-0006</td><td>Nairobi HQ</td><td>KES 18,500</td><td>KES 18,500</td><td>1 Dec 2024</td><td>1 Dec 2024</td><td><span class="badge badge-approved">Paid</span></td><td><button class="btn btn-primary btn-xs">Receipt</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ALERTS -->
+        <div id="page-alerts" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Alerts & Renewals</div><div class="section-subtitle">Missed payments, expiring policies and renewal reminders</div></div>
+            <button class="btn btn-primary btn-sm"><i class="fas fa-paper-plane"></i> Send All Reminders</button>
+          </div>
+          <div class="tab-bar">
+            <div class="tab active" onclick="switchTab(this,'alt1')">Missed Payments (34)</div>
+            <div class="tab" onclick="switchTab(this,'alt2')">Expiring Policies (87)</div>
+            <div class="tab" onclick="switchTab(this,'alt3')">Renewal Reminders</div>
+          </div>
+          <div id="alt1">
+            <div class="alert alert-danger" style="margin-bottom:12px;"><i class="fas fa-exclamation-circle"></i><div class="alert-content"><div class="alert-title">Automated Suspension Warning</div><div class="alert-msg">34 members have missed premium payments for 1+ months. Policies will be suspended after 90 days of non-payment per CIC regulations.</div></div><button class="btn btn-danger btn-sm" style="flex-shrink:0;">Notify All</button></div>
+            <div class="table-card">
+              <table>
+                <thead><tr><th>Member</th><th>Policy No.</th><th>Branch</th><th>Months Overdue</th><th>Amount Due</th><th>Last Payment</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td>James Waweru</td><td>POL-2024-0089</td><td>Nairobi HQ</td><td><span class="badge badge-inactive">3 months</span></td><td>KES 6,300</td><td>Aug 2024</td><td><button class="btn btn-danger btn-xs">SMS Alert</button></td></tr>
+                  <tr><td>Susan Moraa</td><td>POL-2024-0120</td><td>Nakuru</td><td><span class="badge badge-pending">2 months</span></td><td>KES 4,200</td><td>Sep 2024</td><td><button class="btn btn-danger btn-xs">SMS Alert</button></td></tr>
+                  <tr><td>Hassan Ali</td><td>POL-2024-0155</td><td>Garissa</td><td><span class="badge badge-pending">1 month</span></td><td>KES 2,100</td><td>Oct 2024</td><td><button class="btn btn-warning btn-xs" style="background:var(--warning);color:#fff;">Remind</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div id="alt2" style="display:none;">
+            <div class="alert alert-warning"><i class="fas fa-clock"></i><div class="alert-content"><div class="alert-title">87 Policies Expiring in the Next 30 Days</div><div class="alert-msg">Send renewal reminders to ensure uninterrupted coverage for members.</div></div></div>
+            <div class="table-card" style="margin-top:14px;">
+              <table>
+                <thead><tr><th>Member</th><th>Policy No.</th><th>Branch</th><th>Expiry Date</th><th>Days Left</th><th>Premium/Mo</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td>Grace Wanjiru</td><td>POL-2024-0002</td><td>Mombasa</td><td>Dec 31 2024</td><td><span class="badge badge-inactive">7 days</span></td><td>KES 2,100</td><td><button class="btn btn-primary btn-xs">Renew</button></td></tr>
+                  <tr><td>Esther Njoki</td><td>POL-2024-0245</td><td>Nyeri</td><td>Jan 5 2025</td><td><span class="badge badge-pending">12 days</span></td><td>KES 4,200</td><td><button class="btn btn-primary btn-xs">Renew</button></td></tr>
+                  <tr><td>Joseph Mutua</td><td>POL-2024-0311</td><td>Machakos</td><td>Jan 14 2025</td><td><span class="badge badge-review">21 days</span></td><td>KES 2,100</td><td><button class="btn btn-outline btn-xs">Remind</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div id="alt3" style="display:none;">
+            <div class="alert alert-info"><i class="fas fa-envelope"></i><div class="alert-content"><div class="alert-title">Automated Renewal Campaign</div><div class="alert-msg">Configure automated SMS and email renewal reminders at 30, 14, 7, and 1 day intervals.</div></div></div>
+            <div class="form-card" style="margin-top:14px;">
+              <div class="form-title">Renewal Reminder Settings</div>
+              <div class="form-row col2">
+                <div class="form-field"><label>Send Reminder At (Days Before Expiry)</label><select><option>30, 14, 7, 1 day (Recommended)</option><option>14, 7, 1 day</option><option>7, 1 day</option></select></div>
+                <div class="form-field"><label>Notification Channel</label><select><option>SMS + Email</option><option>SMS Only</option><option>Email Only</option></select></div>
+              </div>
+              <button class="btn btn-primary" style="margin-top:8px;"><i class="fas fa-save"></i> Save Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLAIMS -->
+        <div id="page-claims" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Claims Management</div><div class="section-subtitle">Review, approve, or reject member medical claims</div></div>
+            <button class="btn btn-primary btn-sm" onclick="showPage('newclaim',null)"><i class="fas fa-plus"></i> Submit Claim</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card green"><div class="icon"><i class="fas fa-check-double"></i></div><div class="val">232</div><div class="lbl">Approved</div></div>
+            <div class="stat-card orange"><div class="icon"><i class="fas fa-hourglass-half"></i></div><div class="val">12</div><div class="lbl">Pending Review</div></div>
+            <div class="stat-card blue"><div class="icon"><i class="fas fa-code-branch"></i></div><div class="val">68</div><div class="lbl">Partial Approvals</div></div>
+            <div class="stat-card red"><div class="icon"><i class="fas fa-ban"></i></div><div class="val">30</div><div class="lbl">Rejected</div></div>
+          </div>
+          <div class="table-card" style="margin-top:20px;">
+            <div class="table-toolbar">
+              <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search claims…"></div>
+              <select class="filter-select"><option>All Status</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Partial</option></select>
+              <select class="filter-select"><option>All Branches</option><option>Kerugoya HQ</option><option>Mombasa</option></select>
+            </div>
+            <table>
+              <thead><tr><th>Claim No.</th><th>Member Name</th><th>Hospital</th><th>Claim Amount</th><th>Approved Amt</th><th>Date Filed</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><b>CLM-2024-0891</b></td><td>John Kamau</td><td>Nairobi Hospital</td><td>KES 45,000</td><td>—</td><td>Dec 2, 2024</td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn btn-primary btn-xs" onclick="openClaimModal()">Review</button></td></tr>
+                <tr><td><b>CLM-2024-0890</b></td><td>Mary Achieng</td><td>Aga Khan Hospital</td><td>KES 28,500</td><td>KES 28,500</td><td>Nov 28, 2024</td><td><span class="badge badge-approved">Approved</span></td><td><button class="btn btn-outline btn-xs">View</button></td></tr>
+                <tr><td><b>CLM-2024-0889</b></td><td>Grace Wanjiru</td><td>MP Shah Hospital</td><td>KES 72,000</td><td>KES 50,000</td><td>Nov 25, 2024</td><td><span class="badge badge-review">Partial</span></td><td><button class="btn btn-outline btn-xs">View</button></td></tr>
+                <tr><td><b>CLM-2024-0888</b></td><td>Peter Otieno</td><td>Kenyatta Hospital</td><td>KES 15,000</td><td>—</td><td>Nov 20, 2024</td><td><span class="badge badge-inactive">Rejected</span></td><td><button class="btn btn-outline btn-xs">View</button></td></tr>
+                <tr><td><b>CLM-2024-0887</b></td><td>David Rotich</td><td>Eldoret Clinic</td><td>KES 8,400</td><td>KES 8,400</td><td>Nov 18, 2024</td><td><span class="badge badge-approved">Approved</span></td><td><button class="btn btn-outline btn-xs">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NEW CLAIM -->
+        <div id="page-newclaim" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Submit New Claim</div><div class="section-subtitle">File a medical claim for reimbursement or direct hospital billing</div></div>
+          </div>
+          <div class="claim-steps">
+            <div class="claim-step done"><div class="step-circle"><i class="fas fa-check"></i></div><div class="step-label">Member Info</div></div>
+            <div class="claim-step active"><div class="step-circle">2</div><div class="step-label">Medical Details</div></div>
+            <div class="claim-step"><div class="step-circle">3</div><div class="step-label">Upload Docs</div></div>
+            <div class="claim-step"><div class="step-circle">4</div><div class="step-label">Review</div></div>
+            <div class="claim-step"><div class="step-circle">5</div><div class="step-label">Submitted</div></div>
+          </div>
+          <div class="form-card">
+            <div class="form-title"><i class="fas fa-user" style="color:var(--primary);margin-right:8px;"></i> Member & Policy Details</div>
+            <div class="form-row col3">
+              <div class="form-field"><label>Member ID</label><input type="text" placeholder="FS-2024-00001"></div>
+              <div class="form-field"><label>Policy Number</label><input type="text" placeholder="POL-2024-0001"></div>
+              <div class="form-field"><label>Cover Type</label><select><option>Individual</option><option>Family</option><option>Corporate</option></select></div>
+            </div>
+          </div>
+          <div class="form-card" style="margin-top:20px;">
+            <div class="form-title"><i class="fas fa-stethoscope" style="color:var(--primary);margin-right:8px;"></i> Medical Information</div>
+            <div class="form-row col3">
+              <div class="form-field"><label>Hospital / Provider</label><select><option>Nairobi Hospital</option><option>Aga Khan Hospital</option><option>MP Shah Hospital</option><option>Kenyatta Hospital</option><option>Karen Hospital</option></select></div>
+              <div class="form-field"><label>Date of Service</label><input type="date"></div>
+              <div class="form-field"><label>Claim Category</label><select><option>Outpatient</option><option>Inpatient</option><option>Maternity</option><option>Dental</option><option>Optical</option><option>Emergency</option></select></div>
+            </div>
+            <div class="form-row col2">
+              <div class="form-field"><label>Diagnosis / Condition</label><input type="text" placeholder="e.g. Acute Malaria, Surgical Procedure"></div>
+              <div class="form-field"><label>Total Claim Amount (KES)</label><input type="number" placeholder="0.00"></div>
+            </div>
+            <div class="form-field"><label>Doctor / Physician Name</label><input type="text" placeholder="Dr. "></div>
+          </div>
+          <div class="form-card" style="margin-top:20px;">
+            <div class="form-title"><i class="fas fa-file-upload" style="color:var(--primary);margin-right:8px;"></i> Document Upload</div>
+            <div style="border:2px dashed var(--border);border-radius:12px;padding:30px;text-align:center;background:#f8fafc;cursor:pointer;" onclick="alert('Document upload: Select files from your device')">
+              <i class="fas fa-cloud-upload-alt" style="font-size:32px;color:var(--muted);margin-bottom:10px;display:block;"></i>
+              <div style="font-weight:700;font-size:14px;">Click to upload or drag & drop</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">Hospital bills, prescription, lab results, discharge summary (PDF/JPG/PNG · max 5MB each)</div>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;justify-content:flex-end;">
+            <button class="btn btn-outline">Save Draft</button>
+            <button class="btn btn-primary" onclick="alert('Claim submitted successfully!\nReference: CLM-2024-' + Math.floor(Math.random()*9000+1000) + '\nYou will be notified within 48 hours.')"><i class="fas fa-paper-plane"></i> Submit Claim</button>
+          </div>
+        </div>
+
+        <!-- HOSPITALS -->
+        <div id="page-hospitals" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Hospital & Provider Network</div><div class="section-subtitle">CIC-approved hospitals and medical providers nationwide</div></div>
+            <button class="btn btn-primary btn-sm" onclick="openAddHospitalModal()"><i class="fas fa-plus"></i> Add Provider</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card blue"><div class="icon"><i class="fas fa-hospital"></i></div><div class="val">47</div><div class="lbl">Approved Hospitals</div></div>
+            <div class="stat-card green"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><div class="val">20</div><div class="lbl">Counties Covered</div></div>
+            <div class="stat-card orange"><div class="icon"><i class="fas fa-file-invoice"></i></div><div class="val">342</div><div class="lbl">Claims Filed This Month</div></div>
+            <div class="stat-card red"><div class="icon"><i class="fas fa-coins"></i></div><div class="val">KES 8.2M</div><div class="lbl">Hospital Payments Pending</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+            <div class="hospital-card"><div class="hospital-icon"><i class="fas fa-hospital-symbol"></i></div><div class="hospital-info"><h4>Nairobi Hospital</h4><p>Upper Hill, Nairobi · Referral Hospital</p><div class="hospital-stats"><div class="h-stat">Limit: <span>KES 2M</span></div><div class="h-stat">Claims: <span>78/mo</span></div><div class="h-stat">Status: <span style="color:var(--success);">Active</span></div></div></div></div>
+            <div class="hospital-card"><div class="hospital-icon"><i class="fas fa-plus-square"></i></div><div class="hospital-info"><h4>Aga Khan Hospital</h4><p>3rd Parklands Ave, Nairobi</p><div class="hospital-stats"><div class="h-stat">Limit: <span>KES 1.5M</span></div><div class="h-stat">Claims: <span>52/mo</span></div><div class="h-stat">Status: <span style="color:var(--success);">Active</span></div></div></div></div>
+            <div class="hospital-card"><div class="hospital-icon"><i class="fas fa-stethoscope"></i></div><div class="hospital-info"><h4>MP Shah Hospital</h4><p>Shivachi Road, Westlands, Nairobi</p><div class="hospital-stats"><div class="h-stat">Limit: <span>KES 1M</span></div><div class="h-stat">Claims: <span>44/mo</span></div><div class="h-stat">Status: <span style="color:var(--success);">Active</span></div></div></div></div>
+            <div class="hospital-card"><div class="hospital-icon"><i class="fas fa-heartbeat"></i></div><div class="hospital-info"><h4>Coast General Hospital</h4><p>Mombasa · Coast Regional Referral</p><div class="hospital-stats"><div class="h-stat">Limit: <span>KES 1M</span></div><div class="h-stat">Claims: <span>39/mo</span></div><div class="h-stat">Status: <span style="color:var(--success);">Active</span></div></div></div></div>
+            <div class="hospital-card"><div class="hospital-icon"><i class="fas fa-clinic-medical"></i></div><div class="hospital-info"><h4>Kisumu County Referral</h4><p>Kisumu · Nyanza Regional Hospital</p><div class="hospital-stats"><div class="h-stat">Limit: <span>KES 800K</span></div><div class="h-stat">Claims: <span>31/mo</span></div><div class="h-stat">Status: <span style="color:var(--success);">Active</span></div></div></div></div>
+            <div class="hospital-card"><div class="hospital-icon"><i class="fas fa-hospital"></i></div><div class="hospital-info"><h4>Nakuru Level 5 Hospital</h4><p>Nakuru · Rift Valley Regional</p><div class="hospital-stats"><div class="h-stat">Limit: <span>KES 750K</span></div><div class="h-stat">Claims: <span>28/mo</span></div><div class="h-stat">Status: <span style="color:var(--warning);">Probation</span></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- AUDIT LOGS -->
+        <div id="page-audit" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">Security & Audit Logs</div><div class="section-subtitle">All system events, user actions and security incidents</div></div>
+            <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i> Export Logs</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card blue"><div class="icon"><i class="fas fa-sign-in-alt"></i></div><div class="val">1,247</div><div class="lbl">Logins Today</div></div>
+            <div class="stat-card orange"><div class="icon"><i class="fas fa-exclamation-triangle"></i></div><div class="val">3</div><div class="lbl">Failed Logins</div></div>
+            <div class="stat-card green"><div class="icon"><i class="fas fa-user-check"></i></div><div class="val">48</div><div class="lbl">Active Sessions</div></div>
+            <div class="stat-card red"><div class="icon"><i class="fas fa-shield-virus"></i></div><div class="val">0</div><div class="lbl">Security Alerts</div></div>
+          </div>
+          <div class="table-card" style="margin-top:20px;">
+            <div class="table-toolbar">
+              <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search logs…"></div>
+              <select class="filter-select"><option>All Events</option><option>Login</option><option>Data Change</option><option>Claims</option><option>Policy</option></select>
+              <select class="filter-select"><option>All Roles</option><option>Admin</option><option>HR/CEO</option><option>Branch Committee</option></select>
+            </div>
+            <table>
+              <thead><tr><th>Timestamp</th><th>User</th><th>Role</th><th>Branch</th><th>Action</th><th>IP Address</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>2024-12-10 09:23:41</td><td>admin@fortunesacco.co.ke</td><td>System Admin</td><td>Nairobi HQ</td><td>Claim CLM-0891 Approved</td><td>197.248.xx.xx</td><td><span class="badge badge-approved">Success</span></td></tr>
+                <tr><td>2024-12-10 09:18:22</td><td>hr@fortunesacco.co.ke</td><td>HR/CEO</td><td>Nairobi HQ</td><td>Policy POL-0001 Renewed</td><td>197.248.xx.xx</td><td><span class="badge badge-approved">Success</span></td></tr>
+                <tr><td>2024-12-10 09:05:11</td><td>branch.msa@fortunesacco.co.ke</td><td>Branch Committee</td><td>Mombasa</td><td>New Member Enrolled</td><td>41.204.xx.xx</td><td><span class="badge badge-approved">Success</span></td></tr>
+                <tr><td>2024-12-10 08:52:03</td><td>unknown@gmail.com</td><td>—</td><td>—</td><td>Failed Login Attempt</td><td>102.89.xx.xx</td><td><span class="badge badge-inactive">Failed</span></td></tr>
+                <tr><td>2024-12-10 08:47:30</td><td>claims@fortunesacco.co.ke</td><td>Claims Officer</td><td>Kisumu</td><td>Claim CLM-0889 Partial Approval</td><td>196.201.xx.xx</td><td><span class="badge badge-approved">Success</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:24px;" class="chart-card">
+            <div class="chart-title">Recent Activity Timeline</div>
+            <div class="audit-item"><div class="audit-icon" style="background:rgba(39,174,96,0.1);color:var(--success);"><i class="fas fa-check-circle"></i></div><div class="audit-info"><div class="title">Claim CLM-2024-0891 approved — KES 45,000</div><div class="meta">By: System Admin · Nairobi HQ</div></div><div class="audit-time">9:23 AM</div></div>
+            <div class="audit-item"><div class="audit-icon" style="background:rgba(10,61,98,0.1);color:var(--primary);"><i class="fas fa-file-shield"></i></div><div class="audit-info"><div class="title">New policy POL-2024-0601 created for David Njuguna</div><div class="meta">By: Branch Committee · Thika Branch</div></div><div class="audit-time">9:01 AM</div></div>
+            <div class="audit-item"><div class="audit-icon" style="background:rgba(243,156,18,0.1);color:var(--warning);"><i class="fas fa-coins"></i></div><div class="audit-info"><div class="title">Premium auto-deduction run completed — 11,169 deductions</div><div class="meta">By: System · Monthly Batch Processing</div></div><div class="audit-time">8:00 AM</div></div>
+            <div class="audit-item"><div class="audit-icon" style="background:rgba(231,76,60,0.1);color:var(--danger);"><i class="fas fa-exclamation-triangle"></i></div><div class="audit-info"><div class="title">Failed login attempt from unknown IP</div><div class="meta">IP: 102.89.xx.xx · Blocked after 3 attempts</div></div><div class="audit-time">8:52 AM</div></div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div id="page-settings" class="page-section">
+          <div class="section-header">
+            <div><div class="section-title">System Settings</div><div class="section-subtitle">Role-based access, security and system configuration</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="form-card">
+              <div class="form-title"><i class="fas fa-users-gear" style="color:var(--primary);margin-right:8px;"></i> Role-Based Access Control</div>
+              <table>
+                <thead><tr><th>Role</th><th>Policies</th><th>Claims</th><th>Finance</th><th>Reports</th></tr></thead>
+                <tbody>
+                  <tr><td><b>System Admin</b></td><td>✅ Full</td><td>✅ Full</td><td>✅ Full</td><td>✅ Full</td></tr>
+                  <tr><td><b>HR / CEO</b></td><td>✅ All Branches</td><td>👁 View</td><td>✅ All Branches</td><td>✅ All Branches</td></tr>
+                  <tr><td><b>Branch Committee</b></td><td>✅ Own Branch</td><td>✅ Submit</td><td>👁 Own Branch</td><td>👁 Own Branch</td></tr>
+                  <tr><td><b>Claims Officer</b></td><td>👁 View</td><td>✅ Full</td><td>👁 View</td><td>👁 Own Branch</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="form-card">
+              <div class="form-title"><i class="fas fa-lock" style="color:var(--primary);margin-right:8px;"></i> Security Settings</div>
+              <div class="form-field" style="margin-bottom:14px;"><label>Session Timeout (minutes)</label><input type="number" value="30"></div>
+              <div class="form-field" style="margin-bottom:14px;"><label>Password Expiry (days)</label><input type="number" value="90"></div>
+              <div class="form-field" style="margin-bottom:14px;"><label>Two-Factor Authentication</label><select><option>Enabled (SMS)</option><option>Enabled (Email)</option><option>Disabled</option></select></div>
+              <div class="form-field" style="margin-bottom:14px;"><label>Data Encryption</label><select><option>AES-256 (Active)</option></select></div>
+              <button class="btn btn-primary btn-sm" style="margin-top:8px;"><i class="fas fa-save"></i> Save Security Settings</button>
+            </div>
+          </div>
+          <div style="margin-top:20px;" class="form-card">
+            <div class="form-title"><i class="fas fa-bell" style="color:var(--primary);margin-right:8px;"></i> Notification & Premium Settings</div>
+            <div class="form-row col3">
+              <div class="form-field"><label>Individual Premium (Monthly)</label><input type="number" value="2100"></div>
+              <div class="form-field"><label>Family Premium (Monthly)</label><input type="number" value="4200"></div>
+              <div class="form-field"><label>Corporate (per employee/mo)</label><input type="number" value="1850"></div>
+            </div>
+            <div class="form-row col2">
+              <div class="form-field"><label>Grace Period (Days after missed payment)</label><input type="number" value="30"></div>
+              <div class="form-field"><label>Suspension Period (Days)</label><input type="number" value="90"></div>
+            </div>
+            <button class="btn btn-primary btn-sm" style="margin-top:8px;"><i class="fas fa-save"></i> Save Settings</button>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /layout -->
+</div><!-- /app -->
+
+<!-- POLICY DETAIL MODAL -->
+<div class="modal-overlay" id="policyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-file-shield" style="color:var(--primary);margin-right:8px;"></i> Policy Details – POL-2024-0001</div>
+      <button class="modal-close" onclick="closeModal('policyModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+      <div style="background:#f8fafc;border-radius:10px;padding:14px;"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Member</div><div style="font-size:15px;font-weight:700;margin-top:4px;">John Kamau Mwangi</div></div>
+      <div style="background:#f8fafc;border-radius:10px;padding:14px;"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Cover Type</div><div style="font-size:15px;font-weight:700;margin-top:4px;"><span class="badge badge-family">Family</span></div></div>
+      <div style="background:#f8fafc;border-radius:10px;padding:14px;"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Annual Limit</div><div style="font-size:15px;font-weight:700;margin-top:4px;">KES 500,000</div></div>
+      <div style="background:#f8fafc;border-radius:10px;padding:14px;"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Policy Period</div><div style="font-size:15px;font-weight:700;margin-top:4px;">Jan 2024 – Dec 2024</div></div>
+    </div>
+    <div style="margin-bottom:18px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Coverage Utilization</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>Outpatient</span><span>KES 32,000 / 75,000</span></div><div class="progress-bar"><div class="progress-fill" style="width:43%;background:var(--info);"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>Inpatient</span><span>KES 120,000 / 400,000</span></div><div class="progress-bar"><div class="progress-fill" style="width:30%;background:var(--primary);"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>Maternity</span><span>KES 0 / 80,000</span></div><div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--success);"></div></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-outline btn-sm">Print Policy</button>
+      <button class="btn btn-accent btn-sm">Renew Policy</button>
+      <button class="btn btn-primary btn-sm">Edit Policy</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLAIM REVIEW MODAL -->
+<div class="modal-overlay" id="claimModal">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-file-medical" style="color:var(--primary);margin-right:8px;"></i> Review Claim – CLM-2024-0891</div>
+      <button class="modal-close" onclick="closeModal('claimModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px;">
+      <div style="background:#f8fafc;border-radius:10px;padding:12px;"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Member</div><div style="font-weight:700;margin-top:4px;">John Kamau</div></div>
+      <div style="background:#f8fafc;border-radius:10px;padding:12px;"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Hospital</div><div style="font-weight:700;margin-top:4px;">Nairobi Hospital</div></div>
+      <div style="background:#f8fafc;border-radius:10px;padding:12px;"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Claim Amount</div><div style="font-weight:700;margin-top:4px;color:var(--primary);">KES 45,000</div></div>
+    </div>
+    <div style="background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:18px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Claim Details</div>
+      <div style="font-size:13px;color:var(--muted);">Category: <b style="color:var(--text);">Inpatient</b> · Date: <b style="color:var(--text);">Dec 1, 2024</b> · Diagnosis: <b style="color:var(--text);">Appendectomy (Surgical)</b></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px;">Policy: <b style="color:var(--text);">POL-2024-0001</b> · Cover: <b style="color:var(--text);">Family</b> · Inpatient Balance: <b style="color:var(--success);">KES 280,000 remaining</b></div>
+    </div>
+    <div style="margin-bottom:18px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Attached Documents</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div style="background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;"><i class="fas fa-file-pdf" style="color:var(--danger);margin-right:6px;"></i>Hospital Bill.pdf</div>
+        <div style="background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;"><i class="fas fa-file-pdf" style="color:var(--danger);margin-right:6px;"></i>Discharge Summary.pdf</div>
+        <div style="background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;"><i class="fas fa-image" style="color:var(--info);margin-right:6px;"></i>Lab Results.jpg</div>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;">
+      <div class="form-field"><label>Approved Amount (KES) – leave blank to approve full amount</label><input type="number" placeholder="45,000" style="border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;width:100%;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;"></div>
+      <div class="form-field" style="margin-top:12px;"><label>Admin Notes / Rejection Reason</label><textarea placeholder="Optional notes for this claim decision…" rows="2" style="border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;width:100%;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;resize:none;"></textarea></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-danger btn-sm" onclick="closeModal('claimModal');alert('Claim CLM-2024-0891 has been rejected.')">Reject</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('claimModal');alert('Claim CLM-2024-0891 partially approved.')">Partial Approval</button>
+      <button class="btn btn-success btn-sm" onclick="closeModal('claimModal');alert('Claim CLM-2024-0891 approved. Payment of KES 45,000 will be processed within 3–5 business days.')"><i class="fas fa-check"></i> Approve Claim</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MEMBER MODAL -->
+<div class="modal-overlay" id="addMemberModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-user-plus" style="color:var(--primary);margin-right:8px;"></i> Add New Member</div>
+      <button class="modal-close" onclick="closeModal('addMemberModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-row col2">
+      <div class="form-field"><label>First Name</label><input type="text" placeholder="John"></div>
+      <div class="form-field"><label>Last Name</label><input type="text" placeholder="Kamau"></div>
+    </div>
+    <div class="form-row col2">
+      <div class="form-field"><label>ID Number</label><input type="text" placeholder="12345678"></div>
+      <div class="form-field"><label>Phone</label><input type="text" placeholder="0712345678"></div>
+    </div>
+    <div class="form-row col2">
+      <div class="form-field"><label>Branch</label><select><option>Nairobi HQ</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option></select></div>
+      <div class="form-field"><label>Date of Birth</label><input type="date"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('addMemberModal')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('addMemberModal');alert('Member added successfully! Member ID: FS-' + Math.floor(Math.random()*9000+1000))"><i class="fas fa-check"></i> Add Member</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD HOSPITAL MODAL -->
+<div class="modal-overlay" id="addHospitalModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-hospital" style="color:var(--primary);margin-right:8px;"></i> Add Provider / Hospital</div>
+      <button class="modal-close" onclick="closeModal('addHospitalModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-row col2">
+      <div class="form-field"><label>Hospital Name</label><input type="text" placeholder="e.g. Karen Hospital"></div>
+      <div class="form-field"><label>Hospital Type</label><select><option>Referral</option><option>Private</option><option>County</option><option>Clinic</option><option>Specialist</option></select></div>
+    </div>
+    <div class="form-row col2">
+      <div class="form-field"><label>Location / County</label><input type="text" placeholder="Kerugoya"></div>
+      <div class="form-field"><label>Assigned Limit (KES)</label><input type="number" placeholder="1,000,000"></div>
+    </div>
+    <div class="form-field"><label>Contact Person & Phone</label><input type="text" placeholder="Dr. Kimani · 0722000000"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('addHospitalModal')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('addHospitalModal');alert('Hospital/Provider added to the CIC network successfully!')"><i class="fas fa-check"></i> Add Provider</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentRole = 'branch';
+let currentBranch = 'Kerugoya HQ';
+
+function selectRole(el, role) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  currentRole = role;
+}
+
+function doLogin() {
+  const branch = document.getElementById('branchSelect').value;
+  currentBranch = branch;
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+
+  // Set role labels
+  const roleNames = {
+    branch: 'Branch Committee',
+    hr: 'HR / CEO',
+    admin: 'System Admin',
+    claims: 'Claims Officer'
+  };
+  const roleInitials = {
+    branch: 'BC',
+    hr: 'HR',
+    admin: 'AD',
+    claims: 'CO'
+  };
+  document.getElementById('userNameSidebar').textContent = roleNames[currentRole] || 'Admin';
+  document.getElementById('userRoleSidebar').textContent = branch;
+  document.getElementById('userAvatarSidebar').textContent = roleInitials[currentRole] || 'AD';
+  document.getElementById('topUserAvatar').textContent = roleInitials[currentRole] || 'AD';
+  document.getElementById('topBranch').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${branch}`;
+  document.getElementById('dashboardGreetName').textContent = roleNames[currentRole];
+
+  // Hide branch overview for non-admin/hr
+  if (currentRole === 'branch') {
+    document.querySelector('[onclick="showPage(\'branches\',this)"]').style.display = 'none';
+  }
+}
+
+function doLogout() {
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.querySelector('[onclick="showPage(\'branches\',this)"]').style.display = '';
+}
+
+function showPage(id, navEl) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) pg.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+
+  const titles = {
+    dashboard: 'Dashboard',
+    branches: 'Branch Overview',
+    policies: 'Health Policies',
+    newpolicy: 'Create Policy',
+    members: 'Members',
+    premiums: 'Premium Management',
+    alerts: 'Alerts & Renewals',
+    claims: 'Claims Management',
+    newclaim: 'Submit Claim',
+    hospitals: 'Hospital Network',
+    audit: 'Security & Audit Logs',
+    settings: 'System Settings'
+  };
+  document.getElementById('pageTitle').textContent = titles[id] || id;
+  document.getElementById('notifPanel').classList.remove('show');
+  window.scrollTo(0, 0);
+}
+
+function selectCover(el) {
+  document.querySelectorAll('.cover-type-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectBranch(el, name) {
+  document.querySelectorAll('.branch-card').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  currentBranch = name;
+  document.getElementById('branchStatTitle').textContent = name + ' – Branch Statistics';
+  // Simulate different stats
+  const stats = {
+    'Kerugoya HQ': ['2,340','2,105','KES 4.2M','78'],
+    'Mombasa': ['1,820','1,634','KES 3.0M','52'],
+    'Kisumu': ['1,540','1,380','KES 2.4M','44'],
+    'Nakuru': ['1,200','1,070','KES 2.0M','38'],
+    'Eldoret': ['980','870','KES 1.6M','31'],
+  };
+  const s = stats[name] || ['—','—','—','—'];
+  document.getElementById('bs1').textContent = s[0];
+  document.getElementById('bs2').textContent = s[1];
+  document.getElementById('bs3').textContent = s[2];
+  document.getElementById('bs4').textContent = s[3];
+  document.getElementById('topBranch').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${name}`;
+}
+
+function switchTab(el, id) {
+  el.closest('.tab-bar').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['alt1','alt2','alt3'].forEach(a => {
+    const el2 = document.getElementById(a);
+    if (el2) el2.style.display = (a === id) ? 'block' : 'none';
+  });
+}
+
+function toggleNotif() {
+  document.getElementById('notifPanel').classList.toggle('show');
+}
+
+function openPolicyModal() { document.getElementById('policyModal').classList.add('show'); }
+function openClaimModal() { document.getElementById('claimModal').classList.add('show'); }
+function openAddMemberModal() { document.getElementById('addMemberModal').classList.add('show'); }
+function openAddHospitalModal() { document.getElementById('addHospitalModal').classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// Close notif panel on outside click
+document.addEventListener('click', function(e) {
+  const panel = document.getElementById('notifPanel');
+  if (!panel.contains(e.target) && !e.target.closest('[onclick="toggleNotif()"]')) {
+    panel.classList.remove('show');
+  }
+});
+
+// Session timeout warning
+setTimeout(() => {
+  if (document.getElementById('app').style.display === 'block') {
+    // silently track — in production would show timeout warning
+  }
+}, 1800000);
+</script>
+</body>
+</html>
